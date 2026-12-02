@@ -1,3 +1,3 @@
-from jenkins_pipeline_lib.cli.main import main
+"""CLI package for Jenkins Pipeline Template Library."""
 
-__all__ = ["main"]
+__all__ = []

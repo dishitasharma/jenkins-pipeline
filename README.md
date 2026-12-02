@@ -1,197 +1,50 @@
 
 # Jenkins Pipeline Template Library
 
-A Python-based toolkit for discovering, recommending, and generating reusable Jenkins CI/CD pipelines. It provides **15 pipeline templates across 9 categories**, a command-line interface, a FastAPI REST API, and a template recommendation engine.
-
-Build consistent Jenkins pipelines faster without starting every CI/CD workflow from scratch.
-
-## Overview
-
-Managing Jenkins pipelines across different projects often involves repeatedly writing similar configuration files, maintaining deployment workflows, and adapting pipelines to different technology stacks.
-
-The Jenkins Pipeline Template Library addresses this by providing reusable pipeline configurations with a centralized registry, recommendation engine, and automated file generator.
+A Python-based toolkit for generating reusable Jenkins pipeline configurations. It provides 15 customizable CI/CD templates, a command-line interface, a REST API, and a recommendation engine to help developers select pipelines based on project requirements.
 
 ## Features
 
-- **15 reusable pipeline templates** covering Python, Node.js, Java, Docker, Kubernetes, Terraform, Ansible, and more.
-- **Template registry** to organize and retrieve templates by ID and category.
-- **Recommendation engine** that scores templates against project descriptions and technology tags.
-- **Jenkinsfile generator** to generate pipeline configurations and supporting files.
-- **Command-line interface** for listing, searching, inspecting, recommending, and generating templates.
-- **REST API built with FastAPI** for accessing templates and recommendations programmatically.
-- **Interactive API documentation** through Swagger UI and ReDoc.
-- **Automated tests** covering registry, recommendation, generation, and API functionality.
-
-## Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Core implementation |
-| Jenkins / Groovy | CI/CD pipeline definitions |
-| FastAPI | REST API |
-| Pydantic | Request and response validation |
-| Uvicorn | ASGI server |
-| Pytest | Automated testing |
-| Setuptools | Python package configuration |
+- **15 reusable Jenkins pipeline templates** across 9 categories.
+- **CLI tool** to list, inspect, search, generate, and recommend templates.
+- **FastAPI REST API** for programmatic pipeline generation and recommendations.
+- **Intelligent recommendation engine** that scores templates against project requirements.
+- **Customizable parameters** for adapting generated pipelines to different projects.
+- **Automated test suite** covering the registry, generator, scorer, CLI, and API.
+- **Additional deployment files** for supported templates, including a Helm chart for Kubernetes deployments.
 
 ## Template Catalogue
 
-The library includes 15 templates across 9 categories.
+| # | Template | Category | Purpose |
+|---|---|---|---|
+| 1 | Python CI | CI | Build and test Python applications |
+| 2 | Node.js CI | CI | Install dependencies, test, and build Node.js applications |
+| 3 | Java Maven CI | CI | Build and test Java Maven projects |
+| 4 | Java Gradle CI | CI | Build and test Java Gradle projects |
+| 5 | Multi-Branch Pipeline | CI/CD | Branch-aware builds, testing, and deployments |
+| 6 | Microservices CI/CD | CI/CD | Build and deploy microservices |
+| 7 | Database Migration | Database | Automate database migrations |
+| 8 | Kubernetes Deployment | Deployment | Deploy applications to Kubernetes using Helm |
+| 9 | Ansible Deployment | Infrastructure | Automate infrastructure configuration and deployment |
+| 10 | Static Site Deployment | Deployment | Build and deploy static websites |
+| 11 | Docker Build & Push | Containers | Build and publish Docker images |
+| 12 | Terraform IaC | Infrastructure | Automate infrastructure provisioning |
+| 13 | Release Management | Release | Automate release workflows |
+| 14 | Security Scan | Security | Integrate security checks into CI pipelines |
+| 15 | Performance Test | Testing | Run performance testing workflows |
 
-| Template ID | Pipeline | Category |
-|---|---|---|
-| `python-ci` | Python CI Pipeline | CI |
-| `nodejs-ci` | Node.js CI Pipeline | CI |
-| `java-maven-ci` | Java Maven CI Pipeline | CI |
-| `java-gradle-ci` | Java Gradle CI Pipeline | CI |
-| `docker-build-push` | Docker Build & Push Pipeline | Docker |
-| `kubernetes-deploy` | Kubernetes Deployment Pipeline | Deployment |
-| `terraform-iac` | Terraform Infrastructure Pipeline | Infrastructure |
-| `ansible-deploy` | Ansible Deployment Pipeline | Deployment |
-| `microservices-ci-cd` | Microservices CI/CD Pipeline | CI/CD |
-| `static-site-deploy` | Static Site Deployment Pipeline | Deployment |
-| `database-migration` | Database Migration Pipeline | Database |
-| `security-scan` | Security Scanning Pipeline | Security |
-| `release-management` | Release Management Pipeline | Release |
-| `multi-branch-pipeline` | Multi-Branch Pipeline | CI |
-| `performance-test` | Performance Testing Pipeline | Testing |
+## Tech Stack
 
-## Getting Started
+- **Language:** Python
+- **API Framework:** FastAPI
+- **CLI:** Python
+- **Testing:** pytest
+- **Pipeline Automation:** Jenkins, Groovy
+- **Containers:** Docker
+- **Deployment:** Kubernetes, Helm
+- **Infrastructure as Code:** Terraform, Ansible
 
-### Prerequisites
-
-- Python 3.10 or later
-- pip
-- Jenkins (for executing generated pipelines)
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/dishitasharma/jenkins-pipeline.git
-cd jenkins-pipeline
-```
-
-Install the project and development dependencies:
-
-```bash
-python -m pip install -e ".[dev]"
-```
-
-On Windows, you can use `py` instead of `python`.
-
-### Verify Installation
-
-```bash
-jenkins-pipeline-lib --help
-```
-
-## Command-Line Interface
-
-The CLI provides a convenient way to interact with the template library directly from the terminal.
-
-### List Templates
-
-```bash
-jenkins-pipeline-lib list
-```
-
-Filter templates by category:
-
-```bash
-jenkins-pipeline-lib list --category ci
-```
-
-### Inspect a Template
-
-```bash
-jenkins-pipeline-lib info python-ci
-```
-
-### Generate Pipeline Files
-
-```bash
-jenkins-pipeline-lib generate python-ci --output ./my-project
-```
-
-Override template parameters:
-
-```bash
-jenkins-pipeline-lib generate python-ci --param PYTHON_VERSION=3.12
-```
-
-### Get Recommendations
-
-Find suitable templates based on a project description and technology tags:
-
-```bash
-jenkins-pipeline-lib recommend --description "Node.js REST API with Docker deployment" --tag docker
-```
-
-### Search Templates
-
-```bash
-jenkins-pipeline-lib search docker
-```
-
-### List Categories
-
-```bash
-jenkins-pipeline-lib categories
-```
-
-## REST API
-
-The project exposes a FastAPI-based REST API with eight application endpoints.
-
-### Start the Server
-
-```bash
-uvicorn jenkins_pipeline_lib.api.app:app --reload --port 8000
-```
-
-The API will be available at:
-
-- **Swagger UI:** http://localhost:8000/docs
-- **ReDoc:** http://localhost:8000/redoc
-- **OpenAPI schema:** http://localhost:8000/openapi.json
-
-### API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | API information |
-| GET | `/templates` | List available templates |
-| GET | `/templates/{template_id}` | Retrieve template details |
-| GET | `/templates/{template_id}/jenkinsfile` | Retrieve a template's Jenkinsfile |
-| GET | `/categories` | List available categories |
-| GET | `/categories/{category_name}/templates` | Retrieve templates by category |
-| POST | `/recommend` | Recommend templates for a project |
-| GET | `/search` | Search templates |
-
-### Recommendation API Example
-
-**Request:**
-
-```http
-POST /recommend
-Content-Type: application/json
-```
-
-```json
-{
-  "description": "Python Flask API with Docker deployment",
-  "tags": ["python", "docker", "aws"],
-  "top_n": 3
-}
-```
-
-The recommendation endpoint evaluates the project description and tags to return ranked template matches.
-
-## Architecture
-
-The project is organized into separate modules for template management, recommendation, generation, CLI interaction, and API access.
+## Project Structure
 
 ```text
 jenkins-pipeline/
@@ -199,87 +52,209 @@ jenkins-pipeline/
 ├── jenkins_pipeline_lib/
 │   ├── core/
 │   │   ├── registry.py
-│   │   ├── scorer.py
-│   │   └── generator.py
+│   │   ├── generator.py
+│   │   └── scorer.py
 │   │
 │   ├── cli/
 │   │   └── main.py
 │   │
-│   ├── api/
-│   │   └── app.py
-│   │
-│   └── templates/
+│   └── api/
+│       └── app.py
 │
 ├── tests/
 │   └── test_all.py
 │
-├── Jenkinsfile
-├── index.html
-├── pyproject.toml
+├── README.md
 ├── requirements.txt
-├── setup.py
-├── .flake8
-└── README.md
+├── pyproject.toml
+└── setup.py
 ```
 
-### Core Components
+## Installation
 
-| Component | Responsibility |
-|---|---|
-| `registry.py` | Stores and retrieves pipeline template metadata |
-| `scorer.py` | Scores and ranks templates based on project requirements |
-| `generator.py` | Generates Jenkinsfiles and supporting project files |
-| `cli/main.py` | Implements the command-line interface |
-| `api/app.py` | Exposes template operations through REST endpoints |
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/dishitasharma/jenkins-pipeline.git
+cd jenkins-pipeline
+```
+
+### 2. Create a virtual environment
+
+Windows:
+
+```powershell
+py -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+macOS/Linux:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+For development and testing:
+
+```bash
+pip install -e ".[dev]"
+```
+
+## Command-Line Interface
+
+The CLI allows users to interact with the template library directly from the terminal.
+
+Typical operations include:
+
+- Listing available templates.
+- Inspecting template details and parameters.
+- Searching templates by keyword or category.
+- Generating Jenkinsfiles from templates.
+- Getting recommendations based on project requirements.
+
+Check the available commands:
+
+```bash
+jenkins-pipeline --help
+```
+
+For command-specific options:
+
+```bash
+jenkins-pipeline list --help
+jenkins-pipeline generate --help
+jenkins-pipeline recommend --help
+```
+
+## REST API
+
+The project includes a FastAPI application for accessing template functionality through HTTP endpoints.
+
+Start the API:
+
+```bash
+uvicorn jenkins_pipeline_lib.api.app:app --reload
+```
+
+Open the interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+The API exposes functionality for:
+
+- Listing available templates.
+- Retrieving template details.
+- Searching templates.
+- Generating Jenkins pipeline configurations.
+- Getting template recommendations.
+
+## Notable Pipeline Capabilities
+
+### Kubernetes Deployment
+
+The Kubernetes deployment template provides a Helm-based deployment workflow.
+
+Key capabilities:
+
+- Helm chart generation.
+- Configurable image repository and tag.
+- Configurable namespace and deployment settings.
+- Helm chart validation using `helm lint`.
+- Kubernetes manifest validation using `helm template`.
+- Deployment using `helm upgrade --install`.
+- Rollout verification.
+- Conditional rollback when a previous release exists.
+
+Generated Helm files include:
+
+```text
+helm/
+├── Chart.yaml
+├── values.yaml
+└── templates/
+    ├── deployment.yaml
+    └── service.yaml
+```
+
+The deployment requires a configured Jenkins Kubernetes credential, Helm, kubectl, a valid container image, and access to a Kubernetes cluster.
+
+### Multi-Branch CI/CD
+
+The multi-branch pipeline supports branch-specific CI/CD workflows.
+
+Key capabilities:
+
+- Configurable main and development branches.
+- Configurable build and test commands.
+- Integration testing on selected branches.
+- Staging deployment from the development branch.
+- Production deployment from the main branch.
+- Manual approval before production deployment.
+- Configurable production deployment enablement.
+
+The default commands use Makefile targets such as `make build`, `make test`, and `make deploy-staging`. Projects should provide these targets or override the corresponding pipeline parameters.
+
+## Recommendation Engine
+
+The recommendation engine evaluates available templates against project requirements and returns suitable pipeline options.
+
+It helps users identify templates based on factors such as:
+
+- Programming language.
+- Project type.
+- Build requirements.
+- Deployment requirements.
+- Infrastructure and tooling needs.
 
 ## Running Tests
 
-Install the development dependencies:
+Run the automated test suite:
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pytest -v
 ```
 
-Run the test suite:
+**Current test status: 65 automated tests passing.**
 
-```bash
-pytest -v
-```
+The tests validate the Python implementation and generated pipeline content. They do not represent actual execution of every pipeline inside a configured Jenkins environment.
 
-Run with coverage:
+## Configuration and Execution
 
-```bash
-pytest --cov=jenkins_pipeline_lib --cov-report=term-missing
-```
+Generated Jenkins pipelines may require additional configuration before they can run in a real environment.
 
-**Current test status: 25 tests passing.**
+Depending on the selected template, requirements may include:
 
-The tests cover:
+- A configured Jenkins instance.
+- Required Jenkins plugins and tool installations.
+- Jenkins credentials for registries, cloud providers, SSH, or Kubernetes.
+- Docker, Helm, kubectl, Terraform, or Ansible installations.
+- Valid infrastructure and deployment environments.
+- Project-specific build and test commands.
 
-- Template registry and metadata validation
-- Template retrieval and category filtering
-- Recommendation scoring and ranking
-- Jenkinsfile and supporting-file generation
-- REST API endpoints and error handling
+Configure these dependencies in Jenkins and update the relevant template parameters before executing generated pipelines.
 
 ## Future Improvements
 
-Potential directions for extending the project include:
-
-- Additional pipeline templates and technology integrations
-- More advanced recommendation strategies
-- Template validation and configuration checks
-- Pipeline execution and deployment integrations
-- Expanded integration and end-to-end testing
+- Add more language and framework-specific templates.
+- Introduce template versioning.
+- Add Jenkinsfile syntax validation.
+- Expand integration testing against real Jenkins environments.
+- Support additional cloud deployment providers.
+- Improve recommendation scoring with more project-specific signals.
 
 ## Author
 
 **Dishita Sharma**
 
-B.Tech Computer Science and Engineering
-
-[GitHub](https://github.com/dishitasharma) · [LinkedIn](https://www.linkedin.com/)
+GitHub: [dishitasharma](https://github.com/dishitasharma)
 
 ---
-
-If you find this project useful, consider giving the repository a star!
