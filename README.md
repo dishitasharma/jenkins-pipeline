@@ -251,10 +251,3 @@ Configure these dependencies in Jenkins and update the relevant template paramet
 - Support additional cloud deployment providers.
 - Improve recommendation scoring with more project-specific signals.
 
-## Author
-
-**Dishita Sharma**
-
-GitHub: [dishitasharma](https://github.com/dishitasharma)
-
----
