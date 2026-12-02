@@ -43,8 +43,18 @@ class TemplateDetail(TemplateSummary):
     requirements: List[str]
 
 class RecommendRequest(BaseModel):
-    description: str = Field(..., example="Node.js REST API with Docker deployment to Kubernetes")
-    tags: List[str] = Field(default=[], example=["nodejs", "docker", "k8s"])
+    description: str = Field(
+        ...,
+        json_schema_extra={
+            "example": "Node.js REST API with Docker deployment to Kubernetes"
+        }
+    )
+    tags: List[str] = Field(
+        default_factory=list,
+        json_schema_extra={
+            "example": ["nodejs", "docker", "k8s"]
+        }
+    )
     top_n: int = Field(default=3, ge=1, le=10)
 
 class RecommendResult(BaseModel):

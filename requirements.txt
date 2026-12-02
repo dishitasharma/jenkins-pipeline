@@ -1,0 +1,3 @@
+# Add your project dependencies here
+flask
+requests
